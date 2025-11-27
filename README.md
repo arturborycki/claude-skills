@@ -4,10 +4,10 @@ This repository provides a comprehensive collection of production-ready skills f
 
 ## Overview
 
-- **Total Skills**: 53
+- **Total Skills**: 63
 - **Platform**: Teradata Vantage with ClearScape Analytics
 - **Format**: Claude Code Skills
-- **Coverage**: Machine Learning, Time Series, Signal Processing, Text Analytics, and Advanced Analytics
+- **Coverage**: Machine Learning, Time Series, Signal Processing, Text Analytics, Advanced Analytics, and Workload Management
 
 ## Quick Start
 
@@ -124,6 +124,27 @@ Each skill folder contains:
 
 - **[Teradata Parameter Estimation Suite](./teradata/skills/td-parameter-estimation/SKILL.md)**: Advanced parameter estimation and optimization for UAF models
 
+### 16. Workload Management & System Control (10 skills)
+
+#### Workload Monitoring (4 skills)
+
+- **[Monitor Sessions](./tdwm/skills/monitoring/monitor-sessions/SKILL.md)**: Monitor active sessions, view SQL execution details, identify blocking issues, and resource consumption
+- **[Monitor Queries](./tdwm/skills/monitoring/monitor-queries/SKILL.md)**: Track query execution, analyze query bands, and identify performance patterns over time
+- **[Monitor Resources](./tdwm/skills/monitoring/monitor-resources/SKILL.md)**: Monitor CPU, memory, I/O, AMP load, and system capacity for health assessment
+- **[Monitor Workloads](./tdwm/skills/monitoring/monitor-workloads/SKILL.md)**: Monitor workload distribution, TASM statistics, and classification effectiveness
+
+#### Workload Optimization (3 skills)
+
+- **[Optimize Throttles](./tdwm/skills/optimization/optimize-throttles/SKILL.md)**: Analyze throttle behavior and autonomously create/modify throttles to balance resource allocation
+- **[Tune Workloads](./tdwm/skills/optimization/tune-workloads/SKILL.md)**: Analyze classification and autonomously add criteria to fix query routing and workload assignment
+- **[Analyze Performance](./tdwm/skills/optimization/analyze-performance/SKILL.md)**: Deep analysis of query performance, execution plans, and optimization opportunities
+
+#### Workload Control (3 skills)
+
+- **[Manage Workloads](./tdwm/skills/control/manage-workloads/SKILL.md)**: Autonomously create filters, throttles, and manage workload lifecycle
+- **[Control Sessions](./tdwm/skills/control/control-sessions/SKILL.md)**: Manage and abort sessions with detailed control capabilities
+- **[Manage Queues](./tdwm/skills/control/manage-queues/SKILL.md)**: Manage delay queue operations and release delayed queries
+
 ---
 
 ## Key Capabilities by Domain
@@ -161,6 +182,14 @@ Each skill folder contains:
 - **Customer Analytics**: Sessionization, path analysis, attribution
 - **Pattern Recognition**: Sequential patterns, event analysis
 - **Anomaly Detection**: Outliers, change points, unusual patterns
+
+### Workload Management & System Operations
+- **System Monitoring**: Real-time session tracking, query performance, resource utilization
+- **Resource Control**: CPU, memory, I/O monitoring, AMP load analysis, capacity planning
+- **Workload Optimization**: Throttle management, query classification, workload tuning
+- **Performance Analysis**: Query plan analysis, execution optimization, bottleneck identification
+- **Control Operations**: Session management, delay queue control, emergency response
+- **Autonomous Configuration**: Automatic throttle creation, filter management, workload lifecycle
 
 ---
 
@@ -202,6 +231,14 @@ Each skill folder contains:
 - Web analytics and user behavior analysis
 - A/B testing and experimentation
 
+### Database Operations & Administration
+- Real-time workload monitoring and control
+- Performance troubleshooting and query optimization
+- Resource allocation and capacity planning
+- SLA management and enforcement
+- Emergency response and system recovery
+- Automated workload tuning and optimization
+
 ---
 
 ## Unbounded Array Framework (UAF)
@@ -217,6 +254,41 @@ UAF-specific skills provide:
 - Support for regular and irregular time intervals
 - Integration across multiple UAF functions
 - Performance tuning for large-scale analytics
+
+---
+
+## Teradata Workload Management (TDWM)
+
+The workload management skills provide comprehensive system operations and optimization capabilities:
+
+### Autonomous Configuration
+- **Automatic throttle creation and modification** based on resource analysis
+- **Filter and classification rule management** for query routing
+- **Workload lifecycle management** with enable/disable controls
+- **Template-based configurations** for common patterns
+
+### Real-Time Monitoring
+- **Session tracking** with SQL text visibility and blocking detection
+- **Query performance analysis** with historical trends and patterns
+- **Resource utilization** monitoring (CPU, memory, I/O, AMP load)
+- **Workload distribution** and TASM classification effectiveness
+
+### Performance Optimization
+- **Deep query analysis** with execution plan insights
+- **Bottleneck identification** and optimization recommendations
+- **Capacity planning** and growth projections
+- **SLA compliance** monitoring and enforcement
+
+### Control Operations
+- **Session management** with abort and termination capabilities
+- **Delay queue control** for managing throttled queries
+- **Emergency response** workflows for system recovery
+- **Configuration validation** before execution
+
+TDWM skills integrate with MCP (Model Context Protocol) tools for:
+- 46 operational tools (monitoring, configuration, control)
+- 39 reference resources (templates, discovery, best practices)
+- Autonomous execution capabilities with validation
 
 ---
 
@@ -245,6 +317,14 @@ UAF-specific skills provide:
 2. Implement proper error handling and validation
 3. Monitor data quality and model performance over time
 4. Maintain version control for models and scripts
+
+### Workload Management
+1. Monitor system health regularly using resource monitoring skills
+2. Start with monitoring before making configuration changes
+3. Use autonomous throttle optimization for dynamic resource control
+4. Validate classification effectiveness to ensure proper query routing
+5. Document all control actions (session aborts, throttle changes)
+6. Chain monitoring → analysis → optimization → verification workflows
 
 ---
 
@@ -303,16 +383,20 @@ skill-name/
 - **Teradata Vantage** 17.x or higher
 - **ClearScape Analytics** enabled
 - **UAF licensing** (for UAF-based skills)
+- **TDWM (Teradata Dynamic Workload Management)** enabled (for workload management skills)
 
 ### Permissions
 - SELECT on source tables
 - CREATE TABLE for intermediate results
 - EXECUTE on analytical functions
+- DBC access for workload management (monitoring and configuration)
+- TDWM administrative privileges (for autonomous configuration skills)
 
 ### Resources
 - Adequate temporary space for intermediate results
 - Sufficient memory for array processing (UAF skills)
 - Appropriate spool space for large datasets
+- MCP server access (for TDWM skills)
 
 ---
 
